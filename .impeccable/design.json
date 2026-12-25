@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T00:00:00Z",
+  "title": "Design System: ClicToConvert",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0b0b0c",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#161619",
+          "#2a2a2f",
+          "#45454c",
+          "#6a6a72",
+          "#9a9aa2",
+          "#cfcfd4",
+          "#f5f5f4"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#161619"
+      },
+      "ink-line": {
+        "role": "neutral",
+        "displayName": "Ink Hairline",
+        "canonical": "rgb(255 255 255 / 0.14)"
+      },
+      "on-ink": {
+        "role": "neutral",
+        "displayName": "On Ink",
+        "canonical": "#f5f5f4"
+      },
+      "on-ink-muted": {
+        "role": "neutral",
+        "displayName": "On Ink Muted",
+        "canonical": "rgb(245 245 244 / 0.74)"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff"
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Tint",
+        "canonical": "#f4f1fa"
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "canonical": "#1b1b1f"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#55555e"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#e4e1ea"
+      },
+      "green": {
+        "role": "primary",
+        "displayName": "Action Green",
+        "canonical": "#237a55",
+        "tonalRamp": [
+          "#0f2e21",
+          "#16482f",
+          "#1b6646",
+          "#237a55",
+          "#3a9a6f",
+          "#4cc08b",
+          "#a6e3c6",
+          "#e6f7ee"
+        ]
+      },
+      "green-hover": {
+        "role": "primary",
+        "displayName": "Deep Green",
+        "canonical": "#1b6646"
+      },
+      "green-bright": {
+        "role": "primary",
+        "displayName": "Signal Green",
+        "canonical": "#4cc08b"
+      },
+      "blue": {
+        "role": "secondary",
+        "displayName": "Audit Blue",
+        "canonical": "#1f69b2",
+        "tonalRamp": [
+          "#0c2440",
+          "#123a66",
+          "#18548f",
+          "#1f69b2",
+          "#3f86cc",
+          "#7aaee0",
+          "#bcd6f0",
+          "#eaf2fb"
+        ]
+      },
+      "blue-deep": {
+        "role": "secondary",
+        "displayName": "Deep Blue",
+        "canonical": "#18548f"
+      },
+      "error": {
+        "role": "status",
+        "displayName": "Error",
+        "canonical": "#b42318"
+      },
+      "error-bg": {
+        "role": "status",
+        "displayName": "Error Fill",
+        "canonical": "#fef3f2"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero title and .h1."
+      },
+      "page-title": {
+        "displayName": "Page title",
+        "purpose": "Inner page hero titles."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": ".h2 section titles."
+      },
+      "headline-xl": {
+        "displayName": "Headline XL",
+        "purpose": "Photo bands and the process banner."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "Mission line and statement quote."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": ".h3 and detail row headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Button labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow",
+        "value": "0 18px 40px -18px rgb(11 11 12 / 0.35)",
+        "purpose": "Contact bubble pills and icon."
+      },
+      {
+        "name": "submenu",
+        "value": "0 24px 48px -20px rgb(0 0 0 / 0.7)",
+        "purpose": "Desktop dropdown panel on ink."
+      },
+      {
+        "name": "cookie-banner",
+        "value": "0 30px 60px -20px rgb(11 11 12 / 0.45), 0 0 0 1px #e4e1ea",
+        "purpose": "Cookie banner."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All authored easing."
+      },
+      {
+        "name": "state",
+        "value": "0.2s",
+        "purpose": "Colour and border state transitions."
+      },
+      {
+        "name": "hero-slide",
+        "value": "6500ms",
+        "purpose": "Hero slide interval and progress bar fill (linear)."
+      },
+      {
+        "name": "hero-crossfade",
+        "value": "opacity 1.4s ease-out, transform 7s linear (scale 1.02 to 1.09)",
+        "purpose": "Hero photo crossfade and push."
+      },
+      {
+        "name": "scribble-draw",
+        "value": "stroke-dashoffset 1.6s ease-out 0.2s",
+        "purpose": "Scribble around 'ça marche', once at 60% visibility."
+      },
+      {
+        "name": "pop",
+        "value": "0.35s to 0.45s ease-out, translateY(8px) scale(0.96) to rest",
+        "purpose": "Bubble menu and cookie banner entrance."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition durations 0.01ms; no hero autoplay, no scale, no pause button",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "header-phone",
+        "value": "1279px"
+      },
+      {
+        "name": "nav-burger",
+        "value": "1099px"
+      },
+      {
+        "name": "lg",
+        "value": "1000px"
+      },
+      {
+        "name": "footer-2col",
+        "value": "960px"
+      },
+      {
+        "name": "md",
+        "value": "900px"
+      },
+      {
+        "name": "split-stack",
+        "value": "860px"
+      },
+      {
+        "name": "sm",
+        "value": "760px"
+      },
+      {
+        "name": "xs",
+        "value": "560px"
+      },
+      {
+        "name": "header-compact",
+        "value": "520px"
+      },
+      {
+        "name": "xxs",
+        "value": "480px"
+      }
+    ],
+    "focus": {
+      "outline": "3px solid #4cc08b, offset 3px, radius 6px",
+      "input": "border #237a55 + 0 0 0 3px #237a55",
+      "knownGap": "#4cc08b outline is 2.28:1 on paper/tint"
+    }
+  },
+  "components": [
+    {
+      "name": "Green Button",
+      "kind": "button",
+      "refersTo": "button-green",
+      "description": "Main call to action on every surface.",
+      "html": "<a class=\"ds-btn ds-btn-green\" href=\"#\">Contactez-nous <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0 1.6rem; border: 2px solid transparent; border-radius: 999px; font: 600 0.9688rem/1 Poppins, system-ui, sans-serif; text-decoration: none; transition: background-color 0.2s, transform 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-btn svg { transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-btn:hover svg { transform: translateX(3px); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 3px solid #4cc08b; outline-offset: 3px; } .ds-btn-green { background: #237a55; color: #fff; } .ds-btn-green:hover { background: #1b6646; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action on dark photography.",
+      "html": "<div style=\"background:#0b0b0c;padding:24px\"><a class=\"ds-btn-ghost\" href=\"#\">Découvrez notre agence</a></div>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.6rem; border: 2px solid rgb(255 255 255 / 0.55); border-radius: 999px; color: #fff; font: 600 0.9688rem/1 Poppins, system-ui, sans-serif; text-decoration: none; transition: background-color 0.2s, border-color 0.2s; } .ds-btn-ghost:hover { border-color: #fff; background: rgb(255 255 255 / 0.08); } .ds-btn-ghost:focus-visible { outline: 3px solid #4cc08b; outline-offset: 3px; } .ds-btn-ghost:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action on paper.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">Voir tous nos services</a>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.6rem; border: 2px solid #0b0b0c; border-radius: 999px; color: #0b0b0c; background: transparent; font: 600 0.9688rem/1 Poppins, system-ui, sans-serif; text-decoration: none; transition: background-color 0.2s, color 0.2s; } .ds-btn-outline:hover { background: #0b0b0c; color: #fff; } .ds-btn-outline:focus-visible { outline: 3px solid #237a55; outline-offset: 3px; } .ds-btn-outline:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Link Arrow",
+      "kind": "custom",
+      "description": "Inline green link with a sliding arrow.",
+      "html": "<a class=\"ds-link-arrow\" href=\"#\">En savoir plus <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-link-arrow { display: inline-flex; align-items: center; gap: 0.45rem; font: 600 1.0625rem/1.7 Poppins, system-ui, sans-serif; color: #237a55; text-decoration: none; } .ds-link-arrow svg { transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-link-arrow:hover svg { transform: translateX(4px); } .ds-link-arrow:focus-visible { outline: 3px solid #237a55; outline-offset: 3px; border-radius: 6px; } .ds-link-arrow:active { opacity: 0.85; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled form field with error state.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-email\">Email <span aria-hidden=\"true\">*</span></label><input id=\"ds-email\" type=\"email\" aria-invalid=\"true\" aria-describedby=\"ds-email-err\"><p class=\"ds-error\" id=\"ds-email-err\">Indiquez une adresse email valide.</p></div>",
+      "css": ".ds-field { display: grid; gap: 0.45rem; font-family: Poppins, system-ui, sans-serif; } .ds-field label { font-size: 0.9375rem; font-weight: 600; color: #1b1b1f; } .ds-field label span { color: #237a55; } .ds-field input { min-height: 52px; padding: 0.8rem 1rem; border: 1.5px solid #c9c5d1; border-radius: 10px; background: #fff; font: inherit; font-size: 1rem; color: #1b1b1f; transition: border-color 0.2s, box-shadow 0.2s; } .ds-field input:hover { border-color: #8f8a99; } .ds-field input:focus, .ds-field input:focus-visible { outline: none; border-color: #237a55; box-shadow: 0 0 0 3px #237a55; } .ds-field input:active { border-color: #237a55; } .ds-field input[aria-invalid='true'] { border-color: #b42318; } .ds-error { margin: 0; font-size: 0.9063rem; line-height: 1.45; color: #b42318; }"
+    },
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "refersTo": "site-header",
+      "description": "Sticky black header with pill nav and green CTA.",
+      "html": "<header class=\"ds-header\"><strong class=\"ds-logo\">ClicToConvert</strong><nav><a href=\"#\" aria-current=\"page\">Accueil</a><a href=\"#\">Services</a><a href=\"#\">Société</a></nav><a class=\"ds-header-cta\" href=\"#\">Contact</a></header>",
+      "css": ".ds-header { display: flex; align-items: center; gap: 2rem; height: 84px; padding: 0 2rem; background: #0b0b0c; color: #f5f5f4; border-bottom: 1px solid rgb(255 255 255 / 0.14); font-family: Poppins, system-ui, sans-serif; } .ds-logo { font-weight: 600; } .ds-header nav { display: flex; gap: 0.25rem; margin-left: auto; } .ds-header nav a { padding: 0.6rem 0.9rem; border-radius: 999px; font-size: 0.9688rem; font-weight: 500; color: rgb(245 245 244 / 0.74); text-decoration: none; transition: color 0.2s, background-color 0.2s; } .ds-header nav a:hover { color: #fff; background: rgb(255 255 255 / 0.07); } .ds-header nav a:focus-visible { outline: 3px solid #4cc08b; outline-offset: 3px; } .ds-header nav a:active { background: rgb(255 255 255 / 0.12); } .ds-header nav a[aria-current='page'] { color: #4cc08b; } .ds-header-cta { display: inline-flex; align-items: center; min-height: 42px; padding: 0 1.2rem; border-radius: 999px; background: #237a55; color: #fff; font-weight: 600; font-size: 0.9063rem; text-decoration: none; } .ds-header-cta:hover { background: #1b6646; }"
+    },
+    {
+      "name": "Service Row",
+      "kind": "custom",
+      "description": "Hairline-separated service list row with icon circle and arrow.",
+      "html": "<ul class=\"ds-services\"><li><a href=\"#\"><span class=\"ds-icon\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 8h18\"/></svg></span><h3>Création de site web</h3><p>Des sites rapides et élégants.</p><span class=\"ds-more\">En savoir plus</span></a></li></ul>",
+      "css": ".ds-services { margin: 0; padding: 0; list-style: none; border-top: 1px solid #e4e1ea; font-family: Poppins, system-ui, sans-serif; } .ds-services li { border-bottom: 1px solid #e4e1ea; } .ds-services a { display: grid; grid-template-columns: 56px minmax(0,0.9fr) minmax(0,1.4fr) auto; gap: 1.5rem 2.5rem; align-items: center; padding: 1.75rem 0.5rem; border-radius: 12px; color: #1b1b1f; text-decoration: none; transition: background-color 0.25s; } .ds-services a:hover { background: rgb(255 255 255 / 0.65); } .ds-services a:focus-visible { outline: 3px solid #237a55; outline-offset: 3px; } .ds-services a:active { opacity: 0.9; } .ds-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #0b0b0c; color: #4cc08b; } .ds-services h3 { margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; } .ds-services p { margin: 0; color: #55555e; font-size: 1rem; } .ds-more { font-weight: 600; color: #237a55; white-space: nowrap; }"
+    },
+    {
+      "name": "Audit Band",
+      "kind": "card",
+      "refersTo": "audit-band",
+      "description": "The single blue offer band with a white button.",
+      "html": "<div class=\"ds-audit\"><div><h2>Audit gratuit de votre site</h2><p>Recevez une analyse de votre présence en ligne.</p></div><a class=\"ds-btn-white\" href=\"#\">Demander mon audit</a></div>",
+      "css": ".ds-audit { display: flex; align-items: center; justify-content: space-between; gap: 2rem 3rem; padding: clamp(2rem,5vw,4rem); border-radius: 24px; background: #1f69b2 radial-gradient(120% 140% at 100% 0%, rgb(255 255 255 / 0.14) 0 30%, transparent 30.2%); color: #fff; font-family: Poppins, system-ui, sans-serif; } .ds-audit h2 { margin: 0 0 0.9rem; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.025em; } .ds-audit p { margin: 0; color: rgb(255 255 255 / 0.86); } .ds-btn-white { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.6rem; border-radius: 999px; background: #fff; color: #18548f; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color 0.2s, color 0.2s; } .ds-btn-white:hover { background: #0b0b0c; color: #fff; } .ds-btn-white:focus-visible { outline: 3px solid #fff; outline-offset: 3px; } .ds-btn-white:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "To-complete Marker",
+      "kind": "custom",
+      "description": "Legal placeholder for facts the owner has not supplied.",
+      "html": "<p class=\"ds-p\">Raison sociale : <mark class=\"ds-todo\">[À compléter : raison sociale]</mark></p>",
+      "css": ".ds-p { font-family: Poppins, system-ui, sans-serif; color: #3a3a42; } .ds-todo { padding: 0.05em 0.3em; border-radius: 4px; background: #fff1b8; color: #6b4e00; font-weight: 600; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Black Room, Green Light",
+    "overview": "This is a refinement of the live clictoconvert.com identity, not a new world. Every page opens in a black band (sticky black header, black hero) laid over black-and-white photography, and the only colour that acts is green: pill buttons, arrows, ticks, the active nav item. White paper sections carry the reading; a single blue band carries the free-audit offer. Poppins, self-hosted at 400 to 700, sets everything.\n\nThe tone is a premium hospitality register in French, \"vous\" throughout. Credibility comes from who the agency is (team, 2014, Google Partner, luxury tourism since 2020), shown plainly; the design never manufactures proof.",
+    "keyCharacteristics": [
+      "Black header and hero over grayscale photography, with a dark left-to-right gradient scrim.",
+      "Green as the only action colour; blue only for the audit band.",
+      "Pill buttons (999px), 18px radius on images and panels, 10px on inputs, cards and thumbnails.",
+      "Thin hairline dividers (`--line` on paper, `--ink-line` on ink) instead of boxes and cards.",
+      "One authored motion moment per page type: the home hero crossfade, and the scribble under \"ça marche\"."
+    ],
+    "rules": [
+      {
+        "name": "The One Action Colour Rule",
+        "body": "Anything clickable that is not plain text is green (or white on the blue band, ghost on dark photography). No other hue is ever an action.",
+        "section": "colors"
+      },
+      {
+        "name": "The Green Split Rule",
+        "body": "#237a55 on paper, #4cc08b on ink. Never set #4cc08b text on white (2.28:1).",
+        "section": "colors"
+      },
+      {
+        "name": "The Blue Band Rule",
+        "body": "Blue appears only as the audit band. It is an offer, not a theme colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Floating-Only Shadow Rule",
+        "body": "A shadow means the element floats above the page (bubble, banner, submenu). Content blocks never get one.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do open every page in ink with grayscale photography and a dark scrim; photos get `filter: grayscale(1)` wherever they sit on the page.",
+      "Do use #237a55 for green on paper and #4cc08b for green on ink.",
+      "Do make every interactive target at least 44px tall (buttons 48px, inputs 52px, crumbs, footer links, socials, mobile sub-links, slide buttons).",
+      "Do keep a visible focus indicator on every control: the global outline (3px #4cc08b, 3px offset) on ink, and the form ring (3px #237a55) on inputs. Known gap: the global #4cc08b outline is 2.28:1 on paper and tint, below the 3:1 non-text minimum; on light surfaces the ring should use #237a55 (5.27:1).",
+      "Do give content images real French alt text; give decorative images `alt=\"\"`: hero slides, page-hero backgrounds, service and SEA detail illustrations, SEA card images (the title beside them names the link).",
+      "Do use the copy from source-assets verbatim; mark any missing legal fact with the `[À compléter : …]` marker.",
+      "Do end each page with the contact strip: one next step, phone and email beside it."
+    ],
+    "donts": [
+      "Don't invent claims: no client names or logos, testimonials, reviews, case studies, figures, prices, awards or press.",
+      "Don't add a second accent hue or use blue outside the audit band.",
+      "Don't wrap content in bordered or shadowed cards; use hairlines and whitespace.",
+      "Don't add more motion moments than the hero crossfade and the scribble, and never ship motion that ignores reduced motion.",
+      "Don't use square or small-radius buttons; buttons are pills.",
+      "Don't set #4cc08b text on white or tint.",
+      "Don't replace Poppins or load it from a third-party CDN."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "eda147827eae355059a92900366440082de7e6bac141dd9aaaad1d499549aafb"
+  }
+}
