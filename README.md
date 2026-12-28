@@ -22,20 +22,24 @@ The ClicToConvert site rebuilt in React + Vite + TypeScript and prerendered to s
 
 ## Hosting on Cloudflare Pages
 
-- Build command `npm run build`, output folder `dist`.
-- Build variable: `VITE_TURNSTILE_SITE_KEY` (the Turnstile site key). Without it the site uses Cloudflare's test key, which accepts everyone.
-- Function secrets: `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`, `MAIL_FROM` (a sender on a domain verified in Resend), and optionally `MAIL_TO` (defaults to contact@clictoconvert.com).
-- For local tests of the function, copy `.dev.vars.example` to `.dev.vars` and run `npx wrangler pages dev dist`.
+- Pages project `clictoconvert`, production branch `main`, build command `npm run build`, output folder `dist`. Every push to `main` deploys.
+- `clictoconvert.com` is canonical; `www.clictoconvert.com` redirects to it (Cloudflare Redirect Rule).
+- Build variable: `VITE_TURNSTILE_SITE_KEY` (the public Turnstile site key). Without it the site uses Cloudflare's test key, which accepts everyone.
+- Function secrets (type Secret): `GMAIL_USER`, `GMAIL_APP_PASSWORD` (Google App Password), `FROM_EMAIL` (`contact@clictoconvert.com`, a verified Gmail "Send mail as" alias), `ADMIN_EMAIL` (the inbox that receives the messages), `TURNSTILE_SECRET_KEY`.
+- Mail to `contact@clictoconvert.com` is forwarded to that Gmail by Cloudflare Email Routing.
+- For local tests of the function, copy `.dev.vars.example` to `.dev.vars`, then `npm run build && npx wrangler pages dev dist`.
 
 ## How the form works
 
-The browser posts to `/api/contact`. The function then:
+The browser posts to `/api/contact` (only from the site's own pages, otherwise 403). The function then:
 
 1. Ignores messages that filled the hidden spam-trap field.
 2. Checks the name and email.
 3. Verifies Turnstile.
-4. Sends the email through Resend, with reply-to set to the visitor.
+4. Sends the email through Gmail (Nodemailer, SMTP 465), with reply-to set to the visitor.
 5. Redirects to `/merci/`. On a failure it redirects back to the form with `?envoi=erreur`, and the form shows a message.
+
+Live logs: Pages project → Deployments → latest → Functions → Begin log stream.
 
 ## Before going live
 
