@@ -1,25 +1,22 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import Icon from './Icon'
-import Turnstile from './Turnstile'
 
 type Variant = 'contact' | 'article'
-type Errors = Partial<Record<'nom' | 'email' | 'telephone' | 'captcha', string>>
+type Errors = Partial<Record<'nom' | 'email' | 'telephone', string>>
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const PHONE = /^[+()\d\s.-]{6,20}$/
 
 /**
- * Posts to the Cloudflare Pages Function at /api/contact, which checks the spam trap and
- * Turnstile, sends the email and answers with a redirect to /merci/ (as WPForms did).
+ * Posts to the Cloudflare Pages Function at /api/contact, which checks the spam trap,
+ * sends the email and answers with a redirect to /merci/ (as WPForms did).
  * Fields mirror the live WPForms forms: #271 on /contact/ and #728 beside each article.
  */
 export default function ContactForm({ variant = 'contact', page }: { variant?: Variant; page: string }) {
   const [errors, setErrors] = useState<Errors>({})
-  const [token, setToken] = useState('')
   const [serverError, setServerError] = useState(false)
   const [sending, setSending] = useState(false)
   const formRef = useRef<HTMLFormElement>(null)
-  const onToken = useCallback((t: string) => setToken(t), [])
 
   useEffect(() => {
     setServerError(new URLSearchParams(window.location.search).get('envoi') === 'erreur')
@@ -32,7 +29,6 @@ export default function ContactForm({ variant = 'contact', page }: { variant?: V
     if (!v('email')) e.email = 'Indiquez votre adresse e-mail.'
     else if (!EMAIL.test(v('email'))) e.email = 'Cette adresse e-mail semble incomplète, par exemple nom@domaine.com.'
     if (v('telephone') && !PHONE.test(v('telephone'))) e.telephone = 'Ce numéro contient des caractères inattendus.'
-    if (!token) e.captcha = 'La vérification anti-spam est en cours, réessayez dans un instant.'
     return e
   }
 
@@ -41,9 +37,9 @@ export default function ContactForm({ variant = 'contact', page }: { variant?: V
     const e = validate(form)
     setErrors(e)
     const first = (['nom', 'email', 'telephone'] as const).find((k) => e[k])
-    if (first || e.captcha) {
+    if (first) {
       ev.preventDefault()
-      if (first) (form.elements.namedItem(first) as HTMLElement).focus()
+      ;(form.elements.namedItem(first) as HTMLElement).focus()
       return
     }
     setSending(true)
@@ -52,7 +48,7 @@ export default function ContactForm({ variant = 'contact', page }: { variant?: V
   const id = (n: string) => `${variant}-${n}`
   const err = (k: keyof Errors) =>
     errors[k] ? (
-      <p className="field__error" id={id(`${k}-err`)} role={k === 'captcha' ? 'alert' : undefined}>
+      <p className="field__error" id={id(`${k}-err`)}>
         <Icon name="alert" size={16} /> {errors[k]}
       </p>
     ) : null
@@ -98,11 +94,6 @@ export default function ContactForm({ variant = 'contact', page }: { variant?: V
           <textarea id={id('message')} name="message" rows={6} />
         </div>
       )}
-
-      <div className="field field--full">
-        <Turnstile onToken={onToken} />
-        {err('captcha')}
-      </div>
 
       <p className="form__note field--full">
         <span aria-hidden="true">*</span> Champs obligatoires. Vos données servent uniquement à vous répondre :{' '}

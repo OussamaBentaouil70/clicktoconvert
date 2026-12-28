@@ -4,5 +4,3 @@ GMAIL_USER=weddingplannermarrakech09@gmail.com
 GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx
 FROM_EMAIL=contact@clictoconvert.com
 ADMIN_EMAIL=weddingplannermarrakech09@gmail.com
-# Cloudflare's always-pass test secret; the real one is a Pages secret.
-TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA

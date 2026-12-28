@@ -46,10 +46,6 @@ const sections: LegalSection[] = [
             demandes reçues.
           </li>
           <li>
-            <strong>Protection contre le spam</strong> : Cloudflare Turnstile analyse des signaux techniques de votre navigateur pour vérifier que le
-            formulaire est envoyé par une personne. Base légale : notre intérêt légitime à sécuriser le site.
-          </li>
-          <li>
             <strong>Mesure d’audience et publicité</strong> : uniquement si vous l’acceptez dans le bandeau cookies (voir la section Cookies). Base légale :
             votre consentement.
           </li>
@@ -67,7 +63,7 @@ const sections: LegalSection[] = [
       <>
         <p>Vos données sont destinées à l’équipe ClicToConvert. Elles ne sont ni vendues ni louées. Nous faisons appel aux prestataires suivants :</p>
         <ul>
-          <li>Cloudflare, Inc. : hébergement du site, vérification anti-spam (Turnstile) et transfert des e-mails adressés à contact@clictoconvert.com ;</li>
+          <li>Cloudflare, Inc. : hébergement du site et transfert des e-mails adressés à contact@clictoconvert.com ;</li>
           <li>Google LLC (Gmail) : envoi des e-mails du formulaire et réception de vos messages dans notre boîte de réception ;</li>
           <li>Google : mesure d’audience et publicité via Google Tag Manager, seulement après votre accord.</li>
         </ul>

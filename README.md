@@ -24,8 +24,7 @@ The ClicToConvert site rebuilt in React + Vite + TypeScript and prerendered to s
 
 - Pages project `clictoconvert`, production branch `main`, build command `npm run build`, output folder `dist`. Every push to `main` deploys.
 - `clictoconvert.com` is canonical; `www.clictoconvert.com` redirects to it (Cloudflare Redirect Rule).
-- Build variable: `VITE_TURNSTILE_SITE_KEY` (the public Turnstile site key). Without it the site uses Cloudflare's test key, which accepts everyone.
-- Function secrets (type Secret): `GMAIL_USER`, `GMAIL_APP_PASSWORD` (Google App Password), `FROM_EMAIL` (`contact@clictoconvert.com`, a verified Gmail "Send mail as" alias), `ADMIN_EMAIL` (the inbox that receives the messages), `TURNSTILE_SECRET_KEY`.
+- Function secrets (type Secret): `GMAIL_USER`, `GMAIL_APP_PASSWORD` (Google App Password), `FROM_EMAIL` (`contact@clictoconvert.com`, a verified Gmail "Send mail as" alias), `ADMIN_EMAIL` (the inbox that receives the messages).
 - Mail to `contact@clictoconvert.com` is forwarded to that Gmail by Cloudflare Email Routing.
 - For local tests of the function, copy `.dev.vars.example` to `.dev.vars`, then `npm run build && npx wrangler pages dev dist`.
 
@@ -35,9 +34,8 @@ The browser posts to `/api/contact` (only from the site's own pages, otherwise 4
 
 1. Ignores messages that filled the hidden spam-trap field.
 2. Checks the name and email.
-3. Verifies Turnstile.
-4. Sends the email through Gmail (Nodemailer, SMTP 465), with reply-to set to the visitor.
-5. Redirects to `/merci/`. On a failure it redirects back to the form with `?envoi=erreur`, and the form shows a message.
+3. Sends the email through Gmail (Nodemailer, SMTP 465), with reply-to set to the visitor.
+4. Redirects to `/merci/`. On a failure it redirects back to the form with `?envoi=erreur`, and the form shows a message.
 
 Live logs: Pages project → Deployments → latest → Functions → Begin log stream.
 

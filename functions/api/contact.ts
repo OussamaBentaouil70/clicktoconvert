@@ -4,15 +4,13 @@
  * Receives both site forms (the contact page and the form beside each article), then:
  *  1. drops bot submissions caught by the spam trap (they still see /merci/, as with WPForms);
  *  2. checks the required fields;
- *  3. verifies the Cloudflare Turnstile token;
- *  4. emails the message to the agency through Gmail (Nodemailer over SMTP 465, cloudflare:sockets);
- *  5. answers with a 303 redirect to /merci/, or back to the form with ?envoi=erreur.
+ *  3. emails the message to the agency through Gmail (Nodemailer over SMTP 465, cloudflare:sockets);
+ *  4. answers with a 303 redirect to /merci/, or back to the form with ?envoi=erreur.
  *
  * Secrets (Pages → Settings → Variables and secrets, type Secret):
  *  GMAIL_USER, GMAIL_APP_PASSWORD   the Gmail login (App Password)
  *  FROM_EMAIL                       sender, a verified Gmail "Send mail as" alias (contact@clictoconvert.com)
  *  ADMIN_EMAIL                      inbox that receives the messages (the Gmail itself)
- *  TURNSTILE_SECRET_KEY             secret key paired with VITE_TURNSTILE_SITE_KEY
  * Locally: .dev.vars (see .dev.vars.example).
  */
 import { connect } from 'cloudflare:sockets'
@@ -99,8 +97,6 @@ interface Env {
   FROM_EMAIL?: string
   /** Inbox that receives the messages. Defaults to GMAIL_USER. */
   ADMIN_EMAIL?: string
-  /** Secret key paired with VITE_TURNSTILE_SITE_KEY */
-  TURNSTILE_SECRET_KEY?: string
   SMTP_HOST?: string
   SMTP_PORT?: string
   // Site texts, from [vars] in wrangler.toml
@@ -110,8 +106,6 @@ interface Env {
 type Context = { request: Request; env: Env; waitUntil: (promise: Promise<unknown>) => void }
 
 const EMAIL = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/
-// Cloudflare's documented always-pass secret, used only when no secret is configured (local preview).
-const TEST_SECRET = '1x0000000000000000000000000000000AA'
 
 function redirect(request: Request, path: string) {
   return new Response(null, { status: 303, headers: { Location: new URL(path, request.url).toString() } })
@@ -126,16 +120,6 @@ const field = (form: FormData, name: string, max = 5000) => String(form.get(name
 
 const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string)
-
-async function verifyTurnstile(token: string, secret: string, ip: string | null) {
-  const body = new FormData()
-  body.append('secret', secret)
-  body.append('response', token)
-  if (ip) body.append('remoteip', ip)
-  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body })
-  const data = (await res.json()) as { success?: boolean }
-  return data.success === true
-}
 
 export const onRequestPost = async ({ request, env }: Context): Promise<Response> => {
   // Only accept submissions made from this site's own pages.
@@ -163,16 +147,7 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
   const formulaire = field(form, 'formulaire', 20) === 'article' ? 'article' : 'contact'
   if (!nom || !EMAIL.test(email)) return backWithError(request, page)
 
-  // 3. Turnstile.
-  const token = field(form, 'cf-turnstile-response', 2048)
-  const ok =
-    token &&
-    (await verifyTurnstile(token, env.TURNSTILE_SECRET_KEY || TEST_SECRET, request.headers.get('CF-Connecting-IP')).catch(
-      () => false,
-    ))
-  if (!ok) return backWithError(request, page)
-
-  // 4. Email, through Gmail.
+  // 3. Email, through Gmail.
   const user = env.GMAIL_USER?.trim()
   // Google displays app passwords in groups of four; the spaces are not part of the password.
   const pass = env.GMAIL_APP_PASSWORD?.replace(/\s/g, '')

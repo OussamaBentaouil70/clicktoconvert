@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-delegated: React 19 + Vite + TypeScript, static multi-route site (client routing with per-route meta), built to `dist/` for static hosting. Hosting target is Cloudflare Pages (default accepted by the owner); the contact form posts to a small Cloudflare Pages Function that verifies Turnstile and emails the message.
+delegated: React 19 + Vite + TypeScript, static multi-route site (client routing with per-route meta), built to `dist/` for static hosting. Hosting target is Cloudflare Pages (default accepted by the owner); the contact form posts to a small Cloudflare Pages Function that emails the message through Gmail.
 
 ## Users
 
@@ -31,10 +31,10 @@ French-language site for a Moroccan market (FR is the working language of the tr
 ## Capabilities and Constraints
 
 - Pages: Home, Services (+6 service pages), Société, SEA hub (+8 ad-platform pages), Contact, blog articles (5 published), thank-you page `/merci/`. New: privacy policy (Moroccan law 09-08 + GDPR), CGU, 404, cookie banner, sitemap.xml.
-- Contact form fields (keep): Nom * (required), Email * (required), N° de téléphone, Votre message, submit "Envoyer"; after sending, redirect to `/merci/`. Spam protection: honeypot + Cloudflare Turnstile.
+- Contact form fields (keep): Nom * (required), Email * (required), N° de téléphone, Votre message, submit "Envoyer"; after sending, redirect to `/merci/`. Spam protection: honeypot + same-origin check (no captcha, owner's choice).
 - Analytics: Google Tag Manager `GTM-5NL5HQ76`, kept exactly; loaded only after cookie consent is a decision for the owner (see open decisions).
 - Contact details: +212 622495886, contact@clictoconvert.com. Social: Facebook, Instagram, LinkedIn (URLs in source-assets).
-- Open decisions: legal company name, RC, ICE and registered address for the legal pages (placeholders until supplied); Turnstile site key and secret; mail delivery provider for the form function; whether GTM waits for consent.
+- Open decisions: legal company name, RC, ICE and registered address for the legal pages (placeholders until supplied); whether GTM waits for consent.
 
 ## Brand Commitments
 

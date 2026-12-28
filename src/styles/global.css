@@ -576,7 +576,6 @@ a:hover > .link-arrow svg, .link-arrow:hover svg { transform: translateX(4px); }
 .form__note span { color: var(--green); }
 .form__note a { color: var(--text); }
 .form .btn[disabled] { opacity: 0.7; cursor: progress; }
-.turnstile { min-height: 65px; }
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 @media (max-width: 560px) { .form { grid-template-columns: 1fr; } .form .btn { width: 100%; } }
 
